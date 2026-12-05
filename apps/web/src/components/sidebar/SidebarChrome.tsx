@@ -55,8 +55,10 @@ export const SidebarChromeHeader = memo(function SidebarChromeHeader({
     stageLabel,
     environmentIdentificationMode,
   );
+  // Fox has no artwork, so its pill shows in every mode but "none".
   const pillLabel =
-    environmentIdentificationMode === "pill"
+    environmentIdentificationMode === "pill" ||
+    (environmentIdentificationMode !== "none" && stageLabel === "Fox")
       ? resolveEnvironmentIdentificationPillLabel(stageLabel)
       : null;
 
