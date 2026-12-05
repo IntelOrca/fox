@@ -1,4 +1,6 @@
 const NIGHTLY_SERVER_VERSION_PATTERN = /^[^-+]+-(?:nightly|preview)\.\d{8}\.\d+$/;
+/** Fox fork builds are versioned `<upstream stable>-fox.<build>`, e.g. `0.1.13-fox.1`. */
+const FOX_SERVER_VERSION_PATTERN = /^[^-+]+-fox\.\d+$/;
 
 export function formatAppDisplayName(input: {
   readonly baseName: string;
@@ -32,6 +34,10 @@ export function resolveServerBackedAppStageLabel(input: {
   readonly primaryServerVersion: string | null | undefined;
   readonly fallbackStageLabel: string;
 }): string {
+  if (input.primaryServerVersion && FOX_SERVER_VERSION_PATTERN.test(input.primaryServerVersion)) {
+    // oxlint-disable-next-line t3code/no-untranslated-copy -- fork name, part of the product name
+    return "Fox";
+  }
   return input.primaryServerVersion &&
     NIGHTLY_SERVER_VERSION_PATTERN.test(input.primaryServerVersion)
     ? // oxlint-disable-next-line t3code/no-untranslated-copy -- release channel name, part of the product name
